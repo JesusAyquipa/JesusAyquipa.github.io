@@ -115,6 +115,22 @@
   .links svg{flex:none;width:18px;height:18px;color:var(--cyan)}
   .links a:hover{color:var(--cyan)}
 
+  /* Galería de capturas */
+  .gallery{grid-column:1 / -1;border-top:1px solid var(--line);padding-top:1.75rem}
+  .gallery h4{font:700 .95rem var(--body);color:var(--muted);margin:0 0 1rem}
+  .gallery ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:.9rem}
+  @media (max-width:900px){ .gallery ul{grid-template-columns:repeat(2,1fr)} }
+  .gallery button{all:unset;cursor:zoom-in;display:block;width:100%;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--bg);transition:border-color .2s,transform .2s}
+  .gallery button:hover{border-color:var(--cyan);transform:translateY(-2px)}
+  .gallery button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+  .gallery img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+  .gallery span{display:block;padding:.6rem .8rem;font-size:.9rem;color:var(--text)}
+  dialog.viewer{border:0;padding:2.9rem 0 0;background:transparent;max-width:min(1400px,94vw);max-height:92vh}
+  dialog.viewer::backdrop{background:rgba(3,6,16,.88)}
+  dialog.viewer img{display:block;max-width:100%;max-height:84vh;border-radius:10px;border:1px solid var(--line)}
+  dialog.viewer p{margin:.75rem 0 0;color:var(--text);text-align:center}
+  dialog.viewer .close{position:absolute;top:0;right:0;background:rgba(6,10,24,.85);color:#fff;border:1px solid var(--line);border-radius:8px;padding:.35rem .7rem;font:700 .9rem var(--body);cursor:pointer}
+
   /* Experiencia */
   .timeline{list-style:none;margin:0;padding:0;position:relative}
   .timeline::before{content:"";position:absolute;left:7px;top:.4rem;bottom:.4rem;width:2px;background:linear-gradient(var(--cyan),var(--violet))}
@@ -215,24 +231,35 @@
 
         <article class="project reveal">
           <div>
-            <span class="kind">Backend Java · API + Web</span>
+            <span class="kind">Full-Stack · API + Panel + Web</span>
             <h3>NeuroFit</h3>
-            <p class="meta">Plataforma para un centro de psicología y terapia física.</p>
+            <p class="meta">Sistema de citas para un centro de psicología y terapia física.</p>
             <ul class="points">
-              <li>API REST con Spring Boot y Spring Data JPA para gestionar pacientes, servicios y citas, organizada en capas.</li>
-              <li>Base de datos PostgreSQL con relaciones entre citas, pacientes y servicios, y DNI único por paciente.</li>
-              <li>Sitio web responsivo que registra a los pacientes en la API y abre WhatsApp para coordinar la cita.</li>
+              <li>API REST con Spring Boot en capas (controladores, servicios, DTOs y repositorios) para gestionar pacientes, servicios y citas, documentada con Swagger.</li>
+              <li>Login con JWT y Spring Security: administrador con contraseña cifrada con BCrypt, rutas protegidas por rol y claves por variables de entorno.</li>
+              <li>Panel administrativo en React con agenda del día, filtros por estado y fecha, edición y cancelación de citas y búsqueda de pacientes.</li>
+              <li>Validaciones, manejo global de errores y 30 pruebas con JUnit y Mockito; sitio web público que registra pacientes en la API.</li>
             </ul>
           </div>
           <div class="side">
             <div>
               <h4>Tecnologías</h4>
-              <ul class="stack"><li>Java 17</li><li>Spring Boot</li><li>Spring Data JPA</li><li>PostgreSQL</li><li>Docker</li><li>JavaScript</li><li>Tailwind CSS</li></ul>
+              <ul class="stack"><li>Java 17</li><li>Spring Boot</li><li>Spring Security</li><li>JWT</li><li>PostgreSQL</li><li>React</li><li>Vite</li><li>JUnit</li><li>Docker</li></ul>
             </div>
             <div class="links">
               <a href="https://github.com/JesusAyquipa/NeuroFit-API"><svg aria-hidden="true"><use href="#gh"/></svg>Código de la API</a>
               <a href="https://github.com/JesusAyquipa/NeuroFit-WEB"><svg aria-hidden="true"><use href="#gh"/></svg>Código del sitio web</a>
             </div>
+          </div>
+          <div class="gallery">
+            <h4>Capturas del panel administrativo</h4>
+            <ul>
+              <li><button type="button" data-full="img/neurofit/neurofit-admin-resumen.jpg"><img src="img/neurofit/neurofit-admin-resumen.jpg" alt="Inicio del panel: totales de citas y agenda del día" loading="lazy"><span>Inicio y agenda del día</span></button></li>
+              <li><button type="button" data-full="img/neurofit/neurofit-admin-citas.jpg"><img src="img/neurofit/neurofit-admin-citas.jpg" alt="Lista de citas con filtros por estado y fecha" loading="lazy"><span>Citas con filtros</span></button></li>
+              <li><button type="button" data-full="img/neurofit/neurofit-admin-editar.jpg"><img src="img/neurofit/neurofit-admin-editar.jpg" alt="Formulario para editar una cita" loading="lazy"><span>Edición de una cita</span></button></li>
+              <li><button type="button" data-full="img/neurofit/neurofit-admin-pacientes.jpg"><img src="img/neurofit/neurofit-admin-pacientes.jpg" alt="Lista de pacientes con buscador" loading="lazy"><span>Pacientes</span></button></li>
+              <li><button type="button" data-full="img/neurofit/neurofit-admin-login.jpg"><img src="img/neurofit/neurofit-admin-login.jpg" alt="Pantalla de inicio de sesión del panel" loading="lazy"><span>Inicio de sesión</span></button></li>
+            </ul>
           </div>
         </article>
 
@@ -340,6 +367,12 @@
   </section>
 </main>
 
+<dialog class="viewer" aria-label="Captura ampliada">
+  <button class="close" type="button">Cerrar</button>
+  <img alt="">
+  <p></p>
+</dialog>
+
 <footer>Jesus Francisco Ayquipa Ayquipa · Lima, Perú</footer>
 
 <script>
@@ -393,6 +426,16 @@
     }), { threshold: .12 });
     els.forEach(e => io.observe(e));
   }
+
+  // Ver capturas en grande
+  const viewer = document.querySelector('dialog.viewer');
+  const vImg = viewer.querySelector('img'), vTxt = viewer.querySelector('p');
+  document.querySelectorAll('.gallery button').forEach(b => b.addEventListener('click', () => {
+    vImg.src = b.dataset.full; vImg.alt = b.querySelector('img').alt; vTxt.textContent = b.querySelector('span').textContent;
+    viewer.showModal();
+  }));
+  viewer.querySelector('.close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
 
   // Foco de luz que sigue al cursor en los proyectos
   document.querySelectorAll('.project').forEach(p => p.addEventListener('pointermove', e => {
