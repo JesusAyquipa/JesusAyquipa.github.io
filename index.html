@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jesus Ayquipa | Desarrollador Backend Java y Full-Stack Laravel</title>
+<meta name="description" content="Portafolio de Jesus Francisco Ayquipa Ayquipa, estudiante de Ingeniería de Software en Lima, Perú. Backend con Java y Spring Boot, full-stack con Laravel.">
+<meta name="theme-color" content="#060A18">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<style>
+  :root{
+    --bg:#060A18;
+    --surface:#0C1330;
+    --line:#1E2A55;
+    --text:#E7ECFF;
+    --muted:#93A0C9;
+    --cyan:#38E1F4;
+    --violet:#8D5CFF;
+    --amber:#FFB547;
+    --grad:linear-gradient(100deg,var(--cyan),var(--violet));
+    --display:"Unbounded",system-ui,sans-serif;
+    --body:"Manrope",system-ui,sans-serif;
+    --code:"JetBrains Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:400 1.1rem/1.65 var(--body);overflow-x:hidden}
+  a{color:var(--cyan);text-underline-offset:.2em}
+  a:hover{color:#fff}
+  :focus-visible{outline:2px solid var(--amber);outline-offset:4px;border-radius:4px}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 1.5rem;position:relative;width:100%}
+  ::selection{background:var(--violet);color:#fff}
+
+  /* ===== Hero ===== */
+  .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+  .grid{position:absolute;left:-50%;right:-50%;bottom:-2px;height:58%;z-index:-1;
+    background-image:linear-gradient(rgba(56,225,244,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(141,92,255,.35) 1px,transparent 1px);
+    background-size:64px 64px;transform:perspective(420px) rotateX(62deg);transform-origin:top center;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%,#000 70%,transparent 100%);
+    mask-image:linear-gradient(to bottom,transparent 0,#000 30%,#000 70%,transparent 100%);
+    animation:floor 6s linear infinite}
+  @keyframes floor{to{background-position:0 64px,0 0}}
+  .glow{position:absolute;left:50%;bottom:52%;width:120vw;height:46vh;transform:translate(-50%,50%);z-index:-2;
+    background:radial-gradient(closest-side,rgba(141,92,255,.45),rgba(56,225,244,.16) 55%,transparent);filter:blur(10px)}
+
+  nav{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 0;gap:1rem;flex-wrap:wrap}
+  .logo{font:800 1rem var(--display);color:var(--text);text-decoration:none;letter-spacing:.02em}
+  .logo span{color:var(--cyan)}
+  nav ul{display:flex;gap:1.75rem;list-style:none;margin:0;padding:0}
+  nav ul a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.98rem}
+  nav ul a:hover{color:var(--cyan)}
+
+  .hero-body{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;padding:2rem 1.5rem 6rem}
+  .status{display:inline-flex;align-items:center;gap:.6rem;font:400 .85rem var(--code);color:var(--cyan);
+    border:1px solid rgba(56,225,244,.35);background:rgba(56,225,244,.06);padding:.4rem .85rem;border-radius:999px;margin:0 0 1.75rem}
+  .status i{width:8px;height:8px;border-radius:50%;background:#44F2A8;animation:ping 2s infinite}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(68,242,168,.7)}70%{box-shadow:0 0 0 10px rgba(68,242,168,0)}100%{box-shadow:0 0 0 0 rgba(68,242,168,0)}}
+  h1{font:800 clamp(2.6rem,6.2vw,5.4rem)/.98 var(--display);letter-spacing:-.04em;margin:0 0 1.5rem}
+  h1 .shine{display:block;background:linear-gradient(100deg,var(--cyan) 0%,#fff 30%,var(--violet) 60%,var(--cyan) 100%);background-size:220% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+  @keyframes shine{to{background-position:-220% 0}}
+  .lead{font-size:1.22rem;color:var(--muted);max-width:36ch;margin:0 0 2.25rem}
+  .lead strong{color:var(--text);font-weight:700}
+  .actions{display:flex;gap:.9rem;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;padding:.9rem 1.5rem;font:700 1rem var(--body);text-decoration:none;border-radius:10px;transition:transform .2s,box-shadow .2s,border-color .2s,color .2s}
+  .btn.primary{background:var(--grad);color:#060A18;box-shadow:0 0 24px rgba(56,225,244,.35)}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 0 38px rgba(141,92,255,.6);color:#060A18}
+  .btn.ghost{color:var(--text);border:1px solid var(--line);background:rgba(12,19,48,.6);backdrop-filter:blur(6px)}
+  .btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+
+  /* Terminal: la petición a la API se escribe sola */
+  .term{position:relative;border-radius:16px;background:rgba(10,16,40,.85);backdrop-filter:blur(10px);font:400 .84rem/1.7 var(--code);
+    box-shadow:0 30px 80px -20px rgba(141,92,255,.6)}
+  .term::before{content:"";position:absolute;inset:0;border-radius:16px;padding:1px;background:var(--grad);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+  .bar{display:flex;align-items:center;gap:.45rem;padding:.8rem 1.1rem;border-bottom:1px solid var(--line);color:var(--muted);font-size:.78rem}
+  .bar b{width:11px;height:11px;border-radius:50%}
+  .bar b:nth-child(1){background:#FF5F7A}.bar b:nth-child(2){background:var(--amber)}.bar b:nth-child(3){background:#44F2A8}
+  .bar span{margin-left:auto}
+  .term pre{margin:0;padding:1.2rem 1.4rem 1.5rem;min-height:22em;white-space:pre-wrap;color:#C9D4FF;font:inherit}
+  .verb{color:var(--amber)} .ok{color:#44F2A8} .k{color:var(--cyan)} .s{color:#F7C6FF} .n{color:var(--amber)}
+  .caret{display:inline-block;width:.6em;height:1.15em;background:var(--cyan);vertical-align:-.2em;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  .scroll-hint{position:absolute;left:50%;bottom:1.5rem;transform:translateX(-50%);color:var(--muted);font:400 .8rem var(--code);text-decoration:none}
+  .scroll-hint:hover{color:var(--cyan)}
+
+  /* ===== Secciones ===== */
+  section{padding:6rem 0;position:relative}
+  h2{font:800 clamp(1.8rem,3.8vw,2.9rem)/1.05 var(--display);letter-spacing:-.03em;margin:0 0 3rem}
+  h2::after{content:"";display:block;width:72px;height:4px;border-radius:4px;background:var(--grad);margin-top:1rem}
+  h3{font:500 1.35rem/1.25 var(--display);margin:0 0 .4rem;letter-spacing:-.01em}
+  .meta{color:var(--muted);margin:0 0 1rem}
+  ul.points{margin:0;padding-left:1.15rem;max-width:66ch;color:#C9D4FF}
+  ul.points li{margin:.4rem 0}
+  ul.points li::marker{color:var(--cyan)}
+
+  /* Proyectos */
+  .projects{display:grid;gap:2rem}
+  .project{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:2.5rem;padding:2.5rem;border-radius:20px;
+    background:radial-gradient(420px circle at var(--mx,85%) var(--my,0%),rgba(56,225,244,.13),transparent 60%),var(--surface);
+    border:1px solid var(--line);transition:border-color .3s}
+  .project:hover{border-color:rgba(56,225,244,.55)}
+  .kind{display:inline-block;font:400 .8rem var(--code);color:var(--bg);background:var(--grad);padding:.25rem .7rem;border-radius:6px;margin-bottom:1rem}
+  .project h3{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800}
+  .side{border-left:1px solid var(--line);padding-left:2rem;display:flex;flex-direction:column;gap:1.5rem}
+  .side h4{font:700 .95rem var(--body);color:var(--muted);margin:0 0 .6rem}
+  .stack{display:flex;flex-wrap:wrap;gap:.45rem;margin:0;padding:0;list-style:none}
+  .stack li{font:400 .8rem var(--code);color:var(--cyan);border:1px solid rgba(56,225,244,.3);background:rgba(56,225,244,.06);padding:.22rem .6rem;border-radius:6px}
+  .links{display:flex;flex-direction:column;gap:.55rem;font-weight:700}
+  .links a{text-decoration:none;color:var(--text);display:flex;align-items:center;gap:.55rem}
+  .links svg{flex:none;width:18px;height:18px;color:var(--cyan)}
+  .links a:hover{color:var(--cyan)}
+
+  /* Experiencia */
+  .timeline{list-style:none;margin:0;padding:0;position:relative}
+  .timeline::before{content:"";position:absolute;left:7px;top:.4rem;bottom:.4rem;width:2px;background:linear-gradient(var(--cyan),var(--violet))}
+  .timeline > li{position:relative;padding:0 0 3rem 2.75rem}
+  .timeline > li:last-child{padding-bottom:0}
+  .timeline > li::before{content:"";position:absolute;left:0;top:.35rem;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan)}
+  .when{font:400 .85rem var(--code);color:var(--amber);margin:0 0 .35rem}
+
+  /* Competencias */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:0}
+  .skills > div{background:var(--bg);padding:1.75rem}
+  .skills dt{font:500 1rem var(--display);margin-bottom:.5rem;color:var(--cyan)}
+  .skills dd{margin:0;color:var(--muted)}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+  .two p{margin:0 0 .5rem;color:#C9D4FF}
+
+  /* Contacto */
+  .contact{text-align:center;overflow:hidden;isolation:isolate;padding:8rem 0}
+  .contact .glow{bottom:0;height:60vh}
+  .contact h2{font-size:clamp(2rem,5vw,3.8rem);margin-bottom:1.25rem}
+  .contact h2::after{margin:1.1rem auto 0}
+  .contact p{max-width:48ch;margin:0 auto 2.5rem;color:var(--muted)}
+  .contact .actions{justify-content:center}
+  footer{border-top:1px solid var(--line);padding:1.75rem 0;color:var(--muted);font-size:.92rem;text-align:center}
+
+  .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .js .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .hero-body{grid-template-columns:1fr;gap:2.5rem;padding:1rem 1.5rem 4rem}
+    .project{grid-template-columns:1fr;padding:1.75rem}
+    .side{border-left:0;border-top:1px solid var(--line);padding:1.5rem 0 0}
+    .skills{grid-template-columns:1fr 1fr}
+    .two{grid-template-columns:1fr}
+    .term{font-size:.74rem}
+    .term pre{min-height:20em;padding:1rem}
+    nav ul{gap:1.1rem}
+    .scroll-hint{display:none}
+    section{padding:4.5rem 0}
+  }
+  @media (max-width:560px){ .skills{grid-template-columns:1fr} nav ul a{font-size:.9rem} }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .js .reveal{opacity:1;transform:none}
+  }
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></symbol>
+</svg>
+
+<header class="hero">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="grid" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <nav aria-label="Principal">
+      <a class="logo" href="#">JESUS<span>.AYQUIPA</span></a>
+      <ul>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="wrap hero-body">
+    <div>
+      <p class="status"><i aria-hidden="true"></i>Disponible para trabajar · Lima, Perú</p>
+      <h1>Jesus<span class="shine">Ayquipa</span></h1>
+      <p class="lead">Desarrollo <strong>backend con Java y Spring Boot</strong> y aplicaciones web <strong>full-stack con Laravel</strong>. Integro IA y automatización en sistemas reales.</p>
+      <div class="actions">
+        <a class="btn primary" href="#proyectos">Ver proyectos</a>
+        <a class="btn ghost" href="mailto:jesusfranciscoayquipa@gmail.com">Escribirme</a>
+      </div>
+    </div>
+
+    <div class="term" role="img" aria-label="Terminal que muestra una petición a una API y su respuesta con el perfil de Jesus: desarrollador junior, backend Java y full-stack Laravel, 930 horas de prácticas, disponible para trabajar.">
+      <div class="bar" aria-hidden="true"><b></b><b></b><b></b><span>api / jesus-ayquipa</span></div>
+      <pre id="term" aria-hidden="true"></pre>
+    </div>
+  </div>
+
+  <a class="scroll-hint" href="#proyectos">↓ desplázate</a>
+</header>
+
+<main>
+  <section id="proyectos">
+    <div class="wrap">
+      <h2 class="reveal">Proyectos</h2>
+      <div class="projects">
+
+        <article class="project reveal">
+          <div>
+            <span class="kind">Backend Java · API + Web</span>
+            <h3>NeuroFit</h3>
+            <p class="meta">Plataforma para un centro de psicología y terapia física.</p>
+            <ul class="points">
+              <li>API REST con Spring Boot y Spring Data JPA para gestionar pacientes, servicios y citas, organizada en capas.</li>
+              <li>Base de datos PostgreSQL con relaciones entre citas, pacientes y servicios, y DNI único por paciente.</li>
+              <li>Sitio web responsivo que registra a los pacientes en la API y abre WhatsApp para coordinar la cita.</li>
+            </ul>
+          </div>
+          <div class="side">
+            <div>
+              <h4>Tecnologías</h4>
+              <ul class="stack"><li>Java 17</li><li>Spring Boot</li><li>Spring Data JPA</li><li>PostgreSQL</li><li>Docker</li><li>JavaScript</li><li>Tailwind CSS</li></ul>
+            </div>
+            <div class="links">
+              <a href="https://github.com/JesusAyquipa/NeuroFit-API"><svg aria-hidden="true"><use href="#gh"/></svg>Código de la API</a>
+              <a href="https://github.com/JesusAyquipa/NeuroFit-WEB"><svg aria-hidden="true"><use href="#gh"/></svg>Código del sitio web</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div>
+            <span class="kind">Full-Stack Laravel · E-commerce</span>
+            <h3>DivaWalk</h3>
+            <p class="meta">Tienda en línea de calzado para dama.</p>
+            <ul class="points">
+              <li>Catálogo dinámico con selección de tallas y colores y carrito de compras guardado en sesión.</li>
+              <li>Panel administrativo con Filament para gestionar productos, imágenes y stock por talla y color.</li>
+              <li>Checkout que envía el pedido detallado por WhatsApp, y entorno de desarrollo en contenedores con Docker y Nginx.</li>
+            </ul>
+          </div>
+          <div class="side">
+            <div>
+              <h4>Tecnologías</h4>
+              <ul class="stack"><li>Laravel 11</li><li>PHP 8.3</li><li>MySQL 8</li><li>Filament</li><li>Tailwind CSS</li><li>Docker</li></ul>
+            </div>
+            <div class="links">
+              <a href="https://github.com/JesusAyquipa/DivaWalk"><svg aria-hidden="true"><use href="#gh"/></svg>Código en GitHub</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="experiencia">
+    <div class="wrap">
+      <h2 class="reveal">Experiencia</h2>
+      <ol class="timeline">
+        <li class="reveal">
+          <p class="when">Mar 2026 – Dic 2026</p>
+          <h3>Soporte Técnico</h3>
+          <p class="meta">Programa Nacional Warmi Ñan, Ministerio de la Mujer y Poblaciones Vulnerables</p>
+          <ul class="points">
+            <li>Configuré actualizaciones de sistemas e instalé Firma Digital (Firma ONPE) y el Sistema de Gestión Documentaria en equipos Windows y macOS.</li>
+            <li>Atendí requerimientos de firma digital a nivel nacional y resolví incidencias de conectividad y firewall.</li>
+          </ul>
+        </li>
+        <li class="reveal">
+          <p class="when">Dic 2025 – Jul 2026 · 930 horas</p>
+          <h3>Practicante de Sistemas y Desarrollo Web</h3>
+          <p class="meta">IB CORP S.A.C.</p>
+          <ul class="points">
+            <li>Implementé un motor de IA (Smart Scoring) y un sistema de procesamiento de PDFs para evaluar y filtrar candidatos, reduciendo de forma significativa los tiempos de evaluación.</li>
+            <li>Fui líder adjunto del equipo de practicantes: dirigí la inducción técnica y la capacitación de los nuevos integrantes.</li>
+            <li>Desarrollé notificaciones transaccionales con Laravel (Mailables y SMTP), interfaces dinámicas y flujos de automatización y chatbots.</li>
+          </ul>
+        </li>
+        <li class="reveal">
+          <p class="when">Ene 2025 – Dic 2025</p>
+          <h3>Soporte Técnico</h3>
+          <p class="meta">Eredro Representaciones S.R.L.</p>
+          <ul class="points">
+            <li>Resolví incidencias de hardware y software, di mantenimiento preventivo a los equipos y configuré redes locales.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="competencias">
+    <div class="wrap">
+      <h2 class="reveal">Con qué trabajo</h2>
+      <dl class="skills reveal">
+        <div><dt>Backend</dt><dd>Java, Spring Boot, Spring Data JPA, Java Servlets, PHP, Laravel, APIs REST</dd></div>
+        <div><dt>Frontend</dt><dd>JavaScript, HTML, CSS, Tailwind CSS, Blade, Filament</dd></div>
+        <div><dt>Bases de datos</dt><dd>PostgreSQL, MySQL, SQL Server</dd></div>
+        <div><dt>Herramientas</dt><dd>Git y GitHub, Docker, CI/CD, Postman, IntelliJ IDEA, VS Code</dd></div>
+        <div><dt>IA y automatización</dt><dd>Scoring de candidatos con IA, procesamiento de PDFs, chatbots y flujos automatizados</dd></div>
+        <div><dt>Soporte y sistemas</dt><dd>Redes TCP/IP, Windows, macOS y Linux, firma digital</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="formacion">
+    <div class="wrap two">
+      <div class="reveal">
+        <h2>Educación</h2>
+        <h3>Ingeniería de Software</h3>
+        <p class="meta">Universidad Tecnológica del Perú · décimo ciclo culminado (2026)</p>
+      </div>
+      <div class="reveal">
+        <h2>Cursos e idiomas</h2>
+        <p>PostgreSQL (Udemy), Spring Boot (Platzi), Pruebas con Postman (Coursera), Git y GitHub (Udemy).</p>
+        <p class="meta">Español nativo. Inglés básico, ICPNA (2020).</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contact">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2 class="reveal">¿Construimos algo juntos?</h2>
+      <p class="reveal">Estoy disponible para puestos de desarrollo backend o full-stack, en Lima o en remoto. Escríbeme y te respondo.</p>
+      <div class="actions reveal">
+        <a class="btn primary" href="mailto:jesusfranciscoayquipa@gmail.com">jesusfranciscoayquipa@gmail.com</a>
+        <a class="btn ghost" href="https://github.com/JesusAyquipa">GitHub</a>
+        <a class="btn ghost" href="https://wa.me/51906130609">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Jesus Francisco Ayquipa Ayquipa · Lima, Perú</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Terminal: escribe la petición y luego muestra la respuesta línea por línea
+  const request = 'GET /api/desarrolladores/jesus-ayquipa';
+  const response = [
+    '',
+    '<span class="ok">HTTP/1.1 200 OK</span>',
+    '{',
+    '  <span class="k">"puesto"</span>: <span class="s">"Desarrollador Junior"</span>,',
+    '  <span class="k">"backend"</span>: [<span class="s">"Java"</span>, <span class="s">"Spring Boot"</span>, <span class="s">"JPA"</span>],',
+    '  <span class="k">"fullStack"</span>: [<span class="s">"PHP"</span>, <span class="s">"Laravel"</span>, <span class="s">"JavaScript"</span>],',
+    '  <span class="k">"basesDeDatos"</span>: [<span class="s">"PostgreSQL"</span>, <span class="s">"MySQL"</span>, <span class="s">"SQL Server"</span>],',
+    '  <span class="k">"ia"</span>: <span class="s">"Smart Scoring de candidatos"</span>,',
+    '  <span class="k">"horasDePracticas"</span>: <span class="n">930</span>,',
+    '  <span class="k">"disponible"</span>: <span class="n">true</span>',
+    '}'
+  ];
+  const term = document.getElementById('term');
+  const caret = '<span class="caret"></span>';
+  const reqHtml = t => '<span class="verb">' + t.slice(0, 3) + '</span>' + t.slice(3);
+
+  if (reduce) {
+    term.innerHTML = reqHtml(request) + '\n' + response.join('\n') + caret;
+  } else {
+    let c = 0;
+    const typing = setInterval(() => {
+      c++;
+      term.innerHTML = reqHtml(request.slice(0, c)) + caret;
+      if (c >= request.length) {
+        clearInterval(typing);
+        let html = reqHtml(request) + '\n', i = 0;
+        setTimeout(function step() {
+          html += response[i++] + '\n';
+          term.innerHTML = html + caret;
+          if (i < response.length) setTimeout(step, 110);
+        }, 450);
+      }
+    }, 45);
+  }
+
+  // Aparición de bloques al entrar en pantalla (una sola vez)
+  const els = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) els.forEach(e => e.classList.add('in'));
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: .12 });
+    els.forEach(e => io.observe(e));
+  }
+
+  // Foco de luz que sigue al cursor en los proyectos
+  document.querySelectorAll('.project').forEach(p => p.addEventListener('pointermove', e => {
+    const r = p.getBoundingClientRect();
+    p.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    p.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
+})();
+</script>
+</body>
+</html>
