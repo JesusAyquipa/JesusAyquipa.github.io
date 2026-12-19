@@ -57,9 +57,8 @@
   .hero-body{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;padding:2rem 1.5rem 6rem}
   .status{display:inline-flex;align-items:center;gap:.6rem;font:400 .85rem var(--code);color:var(--cyan);
     border:1px solid rgba(56,225,244,.35);background:rgba(56,225,244,.06);padding:.4rem .85rem;border-radius:999px;margin:0 0 1.75rem}
-  .status i{width:8px;height:8px;border-radius:50%;background:#44F2A8;animation:ping 2s infinite}
-  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(68,242,168,.7)}70%{box-shadow:0 0 0 10px rgba(68,242,168,0)}100%{box-shadow:0 0 0 0 rgba(68,242,168,0)}}
-  h1{font:800 clamp(2.6rem,6.2vw,5.4rem)/.98 var(--display);letter-spacing:-.04em;margin:0 0 1.5rem}
+  .status i{width:8px;height:8px;border-radius:50%;background:#44F2A8}
+    h1{font:800 clamp(2.6rem,6.2vw,5.4rem)/.98 var(--display);letter-spacing:-.04em;margin:0 0 1.5rem}
   h1 .shine{display:block;background:linear-gradient(100deg,var(--cyan) 0%,#fff 30%,var(--violet) 60%,var(--cyan) 100%);background-size:220% 100%;
     -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
   @keyframes shine{to{background-position:-220% 0}}
@@ -105,12 +104,12 @@
     background:radial-gradient(420px circle at var(--mx,85%) var(--my,0%),rgba(56,225,244,.13),transparent 60%),var(--surface);
     border:1px solid var(--line);transition:border-color .3s}
   .project:hover{border-color:rgba(56,225,244,.55)}
-  .kind{display:inline-block;font:400 .8rem var(--code);color:var(--bg);background:var(--grad);padding:.25rem .7rem;border-radius:6px;margin-bottom:1rem}
+  .kind{display:inline-block;font:400 .8rem var(--code);color:var(--bg);background:var(--grad);padding:.35rem .8rem;border-radius:6px;margin-bottom:1rem}
   .project h3{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800}
   .side{border-left:1px solid var(--line);padding-left:2rem;display:flex;flex-direction:column;gap:1.5rem}
   .side h4{font:700 .95rem var(--body);color:var(--muted);margin:0 0 .6rem}
   .stack{display:flex;flex-wrap:wrap;gap:.45rem;margin:0;padding:0;list-style:none}
-  .stack li{font:400 .8rem var(--code);color:var(--cyan);border:1px solid rgba(56,225,244,.3);background:rgba(56,225,244,.06);padding:.22rem .6rem;border-radius:6px}
+  .stack li{font:400 .8rem var(--code);color:var(--cyan);border:1px solid rgba(56,225,244,.3);background:rgba(56,225,244,.06);padding:.35rem .7rem;border-radius:6px}
   .links{display:flex;flex-direction:column;gap:.55rem;font-weight:700}
   .links a{text-decoration:none;color:var(--text);display:flex;align-items:center;gap:.55rem}
   .links svg{flex:none;width:18px;height:18px;color:var(--cyan)}
